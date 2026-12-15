@@ -70,6 +70,19 @@
   transition: transform .35s ease;
 }
 
+/* Видео лежит поверх картинки-заглушки и плавно проявляется (1с) пока оно играет */
+.project-card .thumb { position: relative; }
+
+.project-card .thumb video.project-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: transform .35s ease, opacity 1s ease;
+}
+
+.project-card .thumb video.project-video.is-playing { opacity: 1; }
+
 .project-card .thumb:hover img.project-media,
 .project-card .thumb:hover video.project-video {
   transform: scale(1.03);
